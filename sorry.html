@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Fizzy ❤️</title>
+
+<style>
+body {
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  text-align: center;
+  padding-top: 50px;
+  color: white;
+  overflow: hidden;
+}
+
+#text {
+  font-size: 26px;
+  margin: 20px;
+}
+
+img {
+  width: 230px;
+  border-radius: 15px;
+  margin-top: 20px;
+  display: none;
+}
+
+/* NEXT BUTTON */
+#nextBtn {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* CHOICES */
+#choices {
+  display: none;
+  position: fixed;   /* 👈 THIS FIXES DISAPPEARING ISSUE */
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.choice-btn {
+  margin: 10px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* HEARTS */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="text">Hey Fizzy...</h2>
+
+<img id="img" src="sorry.png">
+
+<button id="nextBtn" onclick="next()">Tap here ❤️</button>
+
+<div id="choices">
+  <h3>Do you forgive me? 🥺</h3>
+  <button class="choice-btn" onclick="yes()">Yes ❤️</button>
+  <button class="choice-btn" onclick="no()">No 😒</button>
+</div>
+
+<audio id="music">
+  <source src="mic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+let messages = [
+"Hey Fizzy...",
+"I know I messed up...",
+"And I hurt you...",
+"I regret it a lot...",
+"You mean everything to me...",
+"🌸 These flowers are for you 🌸",
+"I'm really sorry baby...",
+"Please forgive me ❤️"
+];
+
+let index = 0;
+
+function next() {
+
+  let text = document.getElementById("text");
+  let img = document.getElementById("img");
+  let music = document.getElementById("music");
+
+  // Play music ON FIRST CLICK (mobile safe)
+  if(index === 0){
+    music.play().catch(()=>{});
+  }
+
+  // If messages finished → do nothing
+  if(index >= messages.length){
+    return;
+  }
+
+  // Show message
+  text.innerText = messages[index];
+
+  // Show image in middle
+  if(index >= 2 && index <= 6){
+    img.style.display = "block";
+    img.src = "sorry.png";
+  }
+
+  index++;
+
+  // AFTER LAST MESSAGE
+  if(index === messages.length){
+    document.getElementById("nextBtn").style.display = "none";
+    document.getElementById("choices").style.display = "block";
+  }
+}
+
+function yes(){
+  let img = document.getElementById("img");
+  document.getElementById("text").innerText = "Come here... 🤍 *hug*";
+  img.src = "hg.png";
+  img.style.display = "block";
+}
+
+function no(){
+  document.getElementById("text").innerText = "I'll keep trying till you smile 😔❤️";
+}
+
+/* HEARTS LOOP */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}, 500);
+
+</script>
+
+</body>
+</html>
